@@ -7,9 +7,12 @@ O desenvolvimento segue **TDD**: o teste que descreve a regra é escrito antes d
 | Nível | Ferramenta | Onde | O que cobre |
 |---|---|---|---|
 | Unitário (backend) | pytest | `src/backend/tests/unit/` | Cálculo das métricas, catálogo, conformidade, segurança (JWT/bcrypt), rate limit, PDF, e-mail, configuração segura |
-| Integração (backend) | pytest + banco real | `src/backend/tests/integration/` | Rotas da API de ponta a ponta com Postgres: autenticação, isolamento de dados entre usuários, repositórios, análises, relatórios, concorrência |
+| Integração (backend) | pytest + `TestClient` do FastAPI (banco SQLite **em memória**, só nos testes) | `src/backend/tests/integration/` | Rotas da API de ponta a ponta: autenticação, isolamento de dados entre usuários, repositórios, análises, relatórios, concorrência |
 | Unitário/componente (frontend) | Jest + Testing Library | `src/frontend/tests/` | Páginas, componentes (gauge, gráfico de tendência), fluxos de formulário |
 | Ponta a ponta | Playwright | `tests/e2e/` | Login, cadastro + análise, dashboard, histórico, exclusão, relatório PDF — pela interface real |
+
+> **Sobre o banco nos testes:** os testes do backend rodam contra SQLite em memória (rápido e isolado; chaves estrangeiras ligadas para se comportar como o Postgres).
+> A aplicação em si (desenvolvimento e produção) usa **PostgreSQL**; ele é exercitado pelos testes E2E (Playwright, contra a stack real) e pelas migrations do Alembic aplicadas em todo deploy.
 
 ## Cobertura (meta do Playbook para Web Apps: 75 % backend / 25 % frontend)
 
