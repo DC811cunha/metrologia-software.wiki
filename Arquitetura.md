@@ -25,9 +25,9 @@ flowchart TB
         D[("PostgreSQL")]
         Q[("Redis<br/>fila + rate limit")]
         W -->|/api, /health| B
-        W -->|/grafana, login| G["grafana<br/>painéis"]
-        G --> P["prometheus<br/>métricas, 7 dias"]
-        P -->|/metrics, rede interna| B
+        W -->|/grafana, login| GF["grafana<br/>painéis"]
+        GF --> PM["prometheus<br/>métricas, 7 dias"]
+        PM -->|/metrics, rede interna| B
         B --> D
         B -->|enfileira| Q
         Q --> K
