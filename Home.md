@@ -14,7 +14,7 @@ de especificação, exibe o resultado em *gauges* de estilo metrológico, guarda
 |---|---|
 | [Requisitos](Requisitos) | Histórias de usuário, requisitos funcionais e fluxos de negócio |
 | [Arquitetura](Arquitetura) | Diagramas C4 (contexto, contêineres), fluxo de uma requisição, modelo de dados |
-| [Decisões de arquitetura](Decisoes-de-Arquitetura) | Índice dos 16 ADRs e do porquê de cada escolha |
+| [Decisões de arquitetura](Decisoes-de-Arquitetura) | Índice dos 17 ADRs e do porquê de cada escolha |
 | [Como rodar localmente](Como-rodar-localmente) | Passo a passo do ambiente de desenvolvimento |
 | [Testes e qualidade](Testes-e-Qualidade) | Estratégia de testes (TDD), cobertura, SonarCloud |
 | [CI/CD e deploy](CI-CD-e-Deploy) | Pipeline, deploy automático na AWS, rollback |
@@ -33,5 +33,6 @@ de especificação, exibe o resultado em *gauges* de estilo metrológico, guarda
 | Motor de métricas | Radon (Python) + tree-sitter (JavaScript/TypeScript) |
 | Relatórios | ReportLab (PDF) |
 | Infraestrutura | AWS EC2 + Docker Compose + Caddy (HTTPS automático) |
+| Observabilidade | Prometheus + Grafana, CloudWatch, monitoramento externo agendado |
 | CI/CD | GitHub Actions + AWS Systems Manager |
 | Qualidade | SonarCloud, pytest, Jest, Playwright, ruff, mypy, ESLint |

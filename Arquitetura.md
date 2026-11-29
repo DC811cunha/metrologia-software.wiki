@@ -25,6 +25,9 @@ flowchart TB
         D[("PostgreSQL")]
         Q[("Redis<br/>fila + rate limit")]
         W -->|/api, /health| B
+        W -->|/grafana, login| G["grafana<br/>painéis"]
+        G --> P["prometheus<br/>métricas, 7 dias"]
+        P -->|/metrics, rede interna| B
         B --> D
         B -->|enfileira| Q
         Q --> K
@@ -35,7 +38,7 @@ flowchart TB
     B -->|e-mail| R[(Resend)]
 ```
 
-Só o Caddy publica portas (80/443). Postgres, Redis e a API ficam acessíveis apenas na rede interna do Compose.
+Só o Caddy publica portas (80/443). Postgres, Redis, Prometheus e a API ficam acessíveis apenas na rede interna do Compose; o Grafana só é alcançado pelo Caddy, com login.
 
 ## C4 — Nível 3: Componentes do backend (`src/backend/app/`)
 
@@ -47,6 +50,7 @@ Só o Caddy publica portas (80/443). Postgres, Redis e a API ficam acessíveis a
 | `services/` | Regras de negócio: execução da análise, GitHub, e-mail, PDF, conformidade, tendência |
 | `analysis/` | Motor de métricas (CC, LOC, MI, cobertura, acoplamento, duplicação) e catálogo de limites |
 | `workers/` | Tarefas Celery (análise e e-mail) |
+| `core/metrics.py` | Endpoint `/metrics` (Prometheus): HTTP por rota, contagens de negócio e fila |
 
 ## Fluxo de uma análise
 

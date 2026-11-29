@@ -21,6 +21,7 @@ Cada decisão relevante tem um *Architecture Decision Record* no repositório, c
 | [014](https://github.com/DC811cunha/metrologia-software/blob/main/docs/adr/ADR-014-nome-canonico-do-repositorio.md) | Nome canônico do repositório e detecção de troca de dono do nome |
 | [015](https://github.com/DC811cunha/metrologia-software/blob/main/docs/adr/ADR-015-escopo-contextual-acoplamento-indefinido-e-mi-ponderado.md) | Pastas ambíguas por contexto, acoplamento indefinido e MI ponderado |
 | [016](https://github.com/DC811cunha/metrologia-software/blob/main/docs/adr/ADR-016-deploy-publico-na-aws.md) | Deploy público na AWS: servidor único, Caddy e entrega contínua por SSM |
+| [017](https://github.com/DC811cunha/metrologia-software/blob/main/docs/adr/ADR-017-observabilidade-prometheus-grafana.md) | Observabilidade com Prometheus e Grafana, sem exposição de portas |
 
 ## Escolhas de stack em uma tabela
 
